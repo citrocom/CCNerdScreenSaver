@@ -1,0 +1,28 @@
+# Changelog
+
+## 1.1.0 - 2026-12-15
+
+- Settings dialog in 10 languages: English, German, French, Spanish, Italian, Portuguese, Dutch, Polish,
+  Russian and Ukrainian - selected automatically by the Windows display language or chosen manually
+  (the texts of the screen saver itself stay English)
+- Tooltips for all settings
+- 5 new topics with 200 new terms: Gaming, Game consoles, Retro consoles, Retro computers,
+  Commodore & Amiga (now 956 terms in 21 topics)
+- Wider settings dialog for longer translations
+- Custom terms editor no longer selects the whole text when it opens
+
+## 1.0.0 - 2026-12-15
+
+First release.
+
+- 756 built-in IT and internet terms in 16 topics, each with long form and explanation
+- Terms are decoded character by character, explanations typed out terminal style, glitch transitions
+- Topics can be switched on and off; custom terms and custom topics with import/export
+- Color themes (Phosphor Green, Amber Terminal, Ice Blue, Blue Screen, Commodore 64, Cyberpunk Neon,
+  Paper White, RGB Gaming, Custom)
+- Background effects: Starfield, Hex dump, Retro grid, Network packets, Random
+- CRT scanlines, vignette, status bar with clock (normal, hex, binary, Unix time)
+- Adjustable speed, display time, term size, monospaced font and 1-3 terms per screen
+- Monitor selection: all monitors, primary only or one specific monitor; same term on all monitors optional
+- Preview mode, Test button, per-monitor DPI awareness, software rendering fallback
+- Easter eggs, special days and a secret theme

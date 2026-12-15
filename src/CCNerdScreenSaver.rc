@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// CCNerdScreenSaver - Copyright (c) 2026 Markus Debus, CITRO Computer
+// See LICENSE and NOTICE for details.
+
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP     ICON    "CCNerdScreenSaver.ico"
+IDR_TERMS   RCDATA  "../data/terms.txt"
+
+// User interface languages - every RCDATA resource named LANG_<code> is offered automatically.
+LANG_EN     RCDATA  "../lang/en.txt"
+LANG_DE     RCDATA  "../lang/de.txt"
+LANG_FR     RCDATA  "../lang/fr.txt"
+LANG_ES     RCDATA  "../lang/es.txt"
+LANG_IT     RCDATA  "../lang/it.txt"
+LANG_PT     RCDATA  "../lang/pt.txt"
+LANG_NL     RCDATA  "../lang/nl.txt"
+LANG_PL     RCDATA  "../lang/pl.txt"
+LANG_RU     RCDATA  "../lang/ru.txt"
+LANG_UK     RCDATA  "../lang/uk.txt"
+1           24      "CCNerdScreenSaver.manifest"
+
+// String 1 is the name Windows shows in the screen saver list.
+STRINGTABLE
+BEGIN
+    1 "CCNerdScreenSaver"
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION VER_MAJOR,VER_MINOR,VER_PATCH,VER_BUILD
+ PRODUCTVERSION VER_MAJOR,VER_MINOR,VER_PATCH,VER_BUILD
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "CITRO Computer"
+            VALUE "FileDescription", "CCNerdScreenSaver - IT terms, status codes and nerd culture screen saver"
+            VALUE "FileVersion", VER_STRING
+            VALUE "InternalName", "CCNerdScreenSaver"
+            VALUE "LegalCopyright", "(c) 2026 Markus Debus, CITRO Computer"
+            VALUE "OriginalFilename", "CCNerdScreenSaver.scr"
+            VALUE "ProductName", "CCNerdScreenSaver"
+            VALUE "ProductVersion", VER_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+IDD_CONFIG DIALOGEX 0, 0, 480, 316
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "CCNerdScreenSaver - Settings"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Appearance", IDC_GRP_APPEARANCE, 7, 4, 225, 153
+    LTEXT           "Color theme:", IDC_LBL_THEME, 14, 19, 74, 8
+    COMBOBOX        IDC_THEME, 90, 17, 135, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Term", IDC_COL_TERM, 14, 34, 48, 14, BS_OWNERDRAW | WS_TABSTOP
+    PUSHBUTTON      "Text", IDC_COL_TEXT, 64, 34, 44, 14, BS_OWNERDRAW | WS_TABSTOP
+    PUSHBUTTON      "Accent", IDC_COL_ACCENT, 110, 34, 48, 14, BS_OWNERDRAW | WS_TABSTOP
+    PUSHBUTTON      "Background", IDC_COL_BACK, 160, 34, 65, 14, BS_OWNERDRAW | WS_TABSTOP
+    LTEXT           "Font (mono):", IDC_LBL_FONT, 14, 56, 74, 8
+    COMBOBOX        IDC_FONT, 90, 54, 135, 160, CBS_DROPDOWN | CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Term size:", IDC_LBL_SIZE, 14, 74, 74, 8
+    CONTROL         "", IDC_TERMSIZE, TRACKBAR_CLASSA, TBS_AUTOTICKS | WS_TABSTOP, 86, 71, 116, 15
+    LTEXT           "5", IDC_TERMSIZE_VAL, 205, 74, 22, 8
+    LTEXT           "Background:", IDC_LBL_BACKGROUND, 14, 93, 74, 8
+    COMBOBOX        IDC_BACKGROUND, 90, 91, 135, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Clock:", IDC_LBL_CLOCK, 14, 111, 74, 8
+    COMBOBOX        IDC_CLOCK, 90, 109, 135, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "CRT scanlines", IDC_SCANLINES, 14, 127, 104, 10
+    AUTOCHECKBOX    "Vignette", IDC_VIGNETTE, 121, 127, 104, 10
+    AUTOCHECKBOX    "Status bar", IDC_STATUSBAR, 14, 141, 104, 10
+    AUTOCHECKBOX    "Glitch effects", IDC_GLITCH, 121, 141, 104, 10
+
+    GROUPBOX        "Animation", IDC_GRP_ANIMATION, 7, 160, 225, 65
+    LTEXT           "Speed:", IDC_LBL_SPEED, 14, 175, 74, 8
+    CONTROL         "", IDC_SPEED, TRACKBAR_CLASSA, TBS_AUTOTICKS | WS_TABSTOP, 86, 172, 116, 15
+    LTEXT           "5", IDC_SPEED_VAL, 205, 175, 22, 8
+    LTEXT           "Display time:", IDC_LBL_DISPLAY, 14, 193, 74, 8
+    CONTROL         "", IDC_DISPLAY, TRACKBAR_CLASSA, TBS_AUTOTICKS | WS_TABSTOP, 86, 190, 116, 15
+    LTEXT           "8 s", IDC_DISPLAY_VAL, 205, 193, 22, 8
+    LTEXT           "Terms per screen:", IDC_LBL_CARDS, 14, 210, 100, 8
+    COMBOBOX        IDC_CARDS, 118, 208, 40, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+
+    GROUPBOX        "Monitors", IDC_GRP_MONITORS, 7, 228, 225, 45
+    COMBOBOX        IDC_MONITOR, 14, 240, 211, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Show the same term on all monitors", IDC_SAMEONALL, 14, 257, 211, 10
+
+    GROUPBOX        "Topics", IDC_GRP_TOPICS, 239, 4, 234, 216
+    CONTROL         "", IDC_GROUPS, WC_LISTVIEWA, LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 246, 17, 220, 164
+    PUSHBUTTON      "All", IDC_ALL, 246, 185, 50, 14
+    PUSHBUTTON      "None", IDC_NONE, 300, 185, 50, 14
+    PUSHBUTTON      "Custom terms...", IDC_CUSTOM, 360, 185, 106, 14
+    LTEXT           "", IDC_TOPICINFO, 246, 204, 220, 10
+
+    AUTOCHECKBOX    "Easter eggs (highly recommended)", IDC_EGGS, 246, 226, 220, 10
+    LTEXT           "Psst... real nerds know a certain code. It works in this window.", IDC_HINT, 246, 239, 220, 18
+    LTEXT           "Language:", IDC_LBL_LANGUAGE, 246, 262, 60, 8
+    COMBOBOX        IDC_LANGUAGE, 310, 260, 156, 160, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    PUSHBUTTON      "About...", IDC_ABOUT, 7, 294, 64, 14
+    PUSHBUTTON      "Defaults", IDC_DEFAULTS, 75, 294, 64, 14
+    PUSHBUTTON      "Test", IDC_TEST, 143, 294, 64, 14
+    DEFPUSHBUTTON   "OK", IDOK, 341, 294, 64, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 409, 294, 64, 14
+END
+
+IDD_CUSTOM DIALOGEX 0, 0, 420, 272
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Custom terms"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_CUSTOM_HELP, 7, 6, 406, 22
+    EDITTEXT        IDC_CUSTOM_EDIT, 7, 31, 406, 200, ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_CUSTOM_INFO, 7, 235, 406, 10
+    PUSHBUTTON      "Import...", IDC_IMPORT, 7, 251, 66, 14
+    PUSHBUTTON      "Export...", IDC_EXPORT, 77, 251, 66, 14
+    PUSHBUTTON      "Export built-in list...", IDC_EXPORT_BUILTIN, 147, 251, 120, 14
+    DEFPUSHBUTTON   "OK", IDOK, 295, 251, 56, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 357, 251, 56, 14
+END
