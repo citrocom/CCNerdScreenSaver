@@ -7,10 +7,34 @@ abbreviations, error messages, well-known ports, shell commands and nerd culture
 explanation below it. Terms are "decrypted" character by character, explanations are typed out like
 on a terminal, and the whole thing glitches away before the next term appears.
 
+![CCNerdScreenSaver](docs/screenshots/saver_retrogrid.png)
+
 **956 built-in terms in 21 topics** - see [TERMS.md](TERMS.md) for the full list.
 
 The settings dialog speaks 10 languages (see [Languages](#languages)); the terms on the screen are always
 shown in English.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Hex dump background, Amber Terminal theme, two terms per screen](docs/screenshots/saver_hexdump.png) | ![Commodore 64 theme with starfield](docs/screenshots/saver_c64.png) |
+| *Hex dump background, Amber Terminal theme, two terms, binary clock* | *Commodore 64 theme, starfield, topic "Commodore & Amiga"* |
+| ![Network packets background, Ice Blue theme](docs/screenshots/saver_network.png) | ![Glitch transition and a visitor](docs/screenshots/saver_duck.png) |
+| *Network packets background, Ice Blue theme, Unix time clock* | *Glitch transition - and a visitor* |
+
+Settings (shown in English - the dialog follows the Windows display language):
+
+![Settings dialog](docs/screenshots/settings.png)
+
+![Custom terms editor](docs/screenshots/custom_terms.png)
+
+<details>
+<summary>One more screenshot (spoiler)</summary>
+
+![Blue screen parody](docs/screenshots/saver_bsod.png)
+
+</details>
 
 ## Features
 
