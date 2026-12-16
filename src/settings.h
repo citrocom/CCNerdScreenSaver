@@ -14,7 +14,9 @@ struct Theme {
 
 enum ThemeId {
     THEME_GREEN = 0, THEME_AMBER, THEME_ICE, THEME_BLUESCREEN, THEME_C64, THEME_NEON, THEME_PAPER,
-    THEME_RGB, THEME_CUSTOM, THEME_PARTY, THEME_COUNT
+    THEME_RGB, THEME_CUSTOM, THEME_PARTY,
+    THEME_RANDOM,   // picks one of the themes above at every start (appended to keep saved values valid)
+    THEME_COUNT
 };
 
 extern const Theme g_themes[THEME_COUNT];
@@ -58,6 +60,7 @@ struct Settings {
     void SaveKonamiFlag() const;
 
     Palette GetPalette(double t) const;
+    void ResolveRandomTheme();   // THEME_RANDOM -> a concrete theme for this run
 };
 
 std::wstring CustomTermsPath(bool test);

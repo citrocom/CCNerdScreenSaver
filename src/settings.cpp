@@ -21,6 +21,7 @@ const Theme g_themes[THEME_COUNT] = {
     { L"RGB Gaming",               0x050505, 0xFF0000, 0xFFFFFF, 0x00FF00, 0x202020, true,  false },
     { L"Custom",                   0x000000, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0x333333, false, false },
     { L"Party Mode (secret)",      0x12001F, 0xFF66FF, 0xFFFFFF, 0x66FFFF, 0x3A1050, true,  true  },
+    { L"Random",                   0x020802, 0x33FF66, 0xA8FFB8, 0x00C040, 0x0E4A1A, false, false },
 };
 
 const wchar_t* const kDefaultCustomTerms =
@@ -178,6 +179,18 @@ void Settings::SaveKonamiFlag() const
         WriteDword(key, L"Konami", konami ? 1 : 0);
         RegCloseKey(key);
     }
+}
+
+void Settings::ResolveRandomTheme()
+{
+    if (theme != THEME_RANDOM) return;
+    std::vector<int> pool;
+    for (int i = 0; i < THEME_COUNT; ++i) {
+        if (i == THEME_RANDOM || i == THEME_CUSTOM) continue;   // custom colors are a deliberate choice
+        if (g_themes[i].secret && !konami) continue;
+        pool.push_back(i);
+    }
+    theme = pool[RandInt(0, static_cast<int>(pool.size()) - 1)];
 }
 
 Palette Settings::GetPalette(double t) const

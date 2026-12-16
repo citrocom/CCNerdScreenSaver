@@ -8,6 +8,8 @@
 - New "Secret code" progress lights that show each correct key while the code is typed
 - The keys of the secret code are caught while it is typed, so sliders, lists and the focus no longer change
 - New term "May the 4th"; the OSI model explanation now mentions layer 8 (957 terms)
+- New color theme "Random": picks a different theme at every start
+- Calmer confetti in Party Mode (and on New Year's Eve): fewer, smaller bursts that flutter down slowly
 
 ## 1.1.0 - 2026-12-15
 

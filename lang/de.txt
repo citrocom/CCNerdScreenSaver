@@ -61,6 +61,7 @@ mon.primary=Nur Hauptmonitor
 mon.item=Monitor %d: %ld x %ld
 mon.item_primary=Monitor %d: %ld x %ld (Hauptmonitor)
 theme.custom=Benutzerdefiniert
+theme.random=Zufällig
 theme.party=Party-Modus (geheim)
 theme.locked=??? (gesperrt)
 locked.text=Dieses Farbschema ist gesperrt.\n\nGib in diesem Fenster den legendären Cheat-Code ein, um es freizuschalten.\nHilfe gefällig? Klick unter den Themen auf "Tipp gefällig?".
@@ -105,7 +106,7 @@ about.text=CCNerdScreenSaver %s\n\nEin Bildschirmschoner für Leute, die wissen,
 konami.ok=KONAMI-CODE AKZEPTIERT\n\n+30 Leben.\nGeheimes Farbschema "Party-Modus" freigeschaltet und ausgewählt.\n\nOK drücken und feiern.
 konami.again=Du hast schon 30 Extraleben.\n\nDer "Party-Modus (geheim)" wartet in der Liste der Farbschemata.
 
-tip.theme=Farbschema des Bildschirmschoners. Bei "Benutzerdefiniert" wählst du vier Farben selbst.
+tip.theme=Farbschema des Bildschirmschoners. Bei "Benutzerdefiniert" wählst du vier Farben selbst. "Zufällig" wählt bei jedem Start ein anderes.
 tip.col_term=Farbe des großen Begriffs (nur beim Farbschema "Benutzerdefiniert").
 tip.col_text=Farbe von Langform und Erklärung (nur beim Farbschema "Benutzerdefiniert").
 tip.col_accent=Farbe von Rahmen, Themen-Kennzeichnung und Effekten (nur beim Farbschema "Benutzerdefiniert").

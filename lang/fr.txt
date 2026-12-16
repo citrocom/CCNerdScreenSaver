@@ -61,6 +61,7 @@ mon.primary=Écran principal uniquement
 mon.item=Écran %d : %ld x %ld
 mon.item_primary=Écran %d : %ld x %ld (principal)
 theme.custom=Personnalisé
+theme.random=Aléatoire
 theme.party=Mode fête (secret)
 theme.locked=??? (verrouillé)
 locked.text=Ce thème de couleurs est verrouillé.\n\nSaisissez le code de triche légendaire dans cette fenêtre pour le débloquer.\nBesoin d'aide ? Cliquez sur "Besoin d'un indice ?" sous les thèmes.
@@ -105,7 +106,7 @@ about.text=CCNerdScreenSaver %s\n\nUn économiseur d'écran pour ceux qui savent
 konami.ok=CODE KONAMI ACCEPTÉ\n\n+30 vies.\nThème de couleurs secret "Mode fête" débloqué et sélectionné.\n\nAppuyez sur OK pour faire la fête.
 konami.again=Vous avez déjà 30 vies supplémentaires.\n\nLe "Mode fête (secret)" vous attend dans la liste des thèmes de couleurs.
 
-tip.theme=Thème de couleurs de l'économiseur d'écran. "Personnalisé" permet de choisir vous-même quatre couleurs.
+tip.theme=Thème de couleurs de l'économiseur d'écran. "Personnalisé" permet de choisir vous-même quatre couleurs. "Aléatoire" en choisit un nouveau à chaque démarrage.
 tip.col_term=Couleur du grand terme (uniquement avec le thème "Personnalisé").
 tip.col_text=Couleur de la forme longue et de l'explication (uniquement avec le thème "Personnalisé").
 tip.col_accent=Couleur des cadres, des étiquettes de thème et des effets (uniquement avec le thème "Personnalisé").

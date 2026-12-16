@@ -61,6 +61,7 @@ mon.primary=Solo monitor principale
 mon.item=Monitor %d: %ld x %ld
 mon.item_primary=Monitor %d: %ld x %ld (principale)
 theme.custom=Personalizzato
+theme.random=Casuale
 theme.party=Modalità festa (segreta)
 theme.locked=??? (bloccato)
 locked.text=Questo tema colori è bloccato.\n\nInserisci il leggendario codice cheat in questa finestra per sbloccarlo.\nServe aiuto? Fai clic su "Serve un indizio?" sotto gli argomenti.
@@ -105,7 +106,7 @@ about.text=CCNerdScreenSaver %s\n\nUno screensaver per chi sa cosa significa 418
 konami.ok=CODICE KONAMI ACCETTATO\n\n+30 vite.\nTema colori segreto "Modalità festa" sbloccato e selezionato.\n\nPremi OK e si fa festa.
 konami.again=Hai già 30 vite extra.\n\nLa "Modalità festa (segreta)" ti aspetta nell'elenco dei temi colori.
 
-tip.theme=Schema di colori dello screensaver. Con "Personalizzato" scegli tu quattro colori.
+tip.theme=Schema di colori dello screensaver. Con "Personalizzato" scegli tu quattro colori. "Casuale" ne sceglie uno nuovo a ogni avvio.
 tip.col_term=Colore del termine grande (solo con il tema "Personalizzato").
 tip.col_text=Colore della forma estesa e della spiegazione (solo con il tema "Personalizzato").
 tip.col_accent=Colore di cornici, etichette degli argomenti ed effetti (solo con il tema "Personalizzato").

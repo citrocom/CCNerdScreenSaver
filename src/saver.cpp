@@ -202,6 +202,7 @@ int RunSaver(const SaverOptions& options)
     ctx.preview = options.preview;
     ctx.forcedEgg = options.egg;
     ctx.settings.Load(options.test);
+    ctx.settings.ResolveRandomTheme();
     ctx.db.LoadBuiltIn();
     ctx.db.LoadCustom(ctx.settings.customTerms);
     ctx.picker.Init(ctx.db, ctx.settings);

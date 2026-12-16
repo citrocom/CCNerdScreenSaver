@@ -61,6 +61,7 @@ mon.primary=Tylko monitor główny
 mon.item=Monitor %d: %ld x %ld
 mon.item_primary=Monitor %d: %ld x %ld (główny)
 theme.custom=Własny
+theme.random=Losowo
 theme.party=Tryb imprezy (tajny)
 theme.locked=??? (zablokowany)
 locked.text=Ten motyw kolorów jest zablokowany.\n\nWpisz w tym oknie legendarny kod, aby go odblokować.\nPotrzebujesz pomocy? Kliknij "Potrzebna podpowiedź?" pod tematami.
@@ -105,7 +106,7 @@ about.text=CCNerdScreenSaver %s\n\nWygaszacz ekranu dla ludzi, którzy wiedzą, 
 konami.ok=KOD KONAMI ZAAKCEPTOWANY\n\n+30 żyć.\nTajny motyw kolorów "Tryb imprezy" odblokowany i wybrany.\n\nNaciśnij OK i zaczynamy imprezę.
 konami.again=Masz już 30 dodatkowych żyć.\n\n"Tryb imprezy (tajny)" czeka na liście motywów kolorów.
 
-tip.theme=Schemat kolorów wygaszacza. W motywie "Własny" wybierasz cztery kolory samodzielnie.
+tip.theme=Schemat kolorów wygaszacza. W motywie "Własny" wybierasz cztery kolory samodzielnie. "Losowo" wybiera inny przy każdym uruchomieniu.
 tip.col_term=Kolor dużego terminu (tylko w motywie "Własny").
 tip.col_text=Kolor pełnej nazwy i wyjaśnienia (tylko w motywie "Własny").
 tip.col_accent=Kolor ramek, etykiet tematów i efektów (tylko w motywie "Własny").

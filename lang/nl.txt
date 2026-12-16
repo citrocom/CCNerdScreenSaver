@@ -61,6 +61,7 @@ mon.primary=Alleen hoofdbeeldscherm
 mon.item=Beeldscherm %d: %ld x %ld
 mon.item_primary=Beeldscherm %d: %ld x %ld (hoofdscherm)
 theme.custom=Aangepast
+theme.random=Willekeurig
 theme.party=Feestmodus (geheim)
 theme.locked=??? (vergrendeld)
 locked.text=Dit kleurenthema is vergrendeld.\n\nVoer in dit venster de legendarische cheatcode in om het te ontgrendelen.\nHulp nodig? Klik op "Hint nodig?" onder de onderwerpen.
@@ -105,7 +106,7 @@ about.text=CCNerdScreenSaver %s\n\nEen schermbeveiliging voor mensen die weten w
 konami.ok=KONAMI-CODE GEACCEPTEERD\n\n+30 levens.\nGeheim kleurenthema "Feestmodus" ontgrendeld en geselecteerd.\n\nDruk op OK en het feest begint.
 konami.again=Je hebt al 30 extra levens.\n\nDe "Feestmodus (geheim)" wacht op je in de lijst met kleurenthema's.
 
-tip.theme=Kleurenschema van de schermbeveiliging. Bij "Aangepast" kies je zelf vier kleuren.
+tip.theme=Kleurenschema van de schermbeveiliging. Bij "Aangepast" kies je zelf vier kleuren. "Willekeurig" kiest bij elke start een ander.
 tip.col_term=Kleur van de grote term (alleen bij het thema "Aangepast").
 tip.col_text=Kleur van de lange vorm en de uitleg (alleen bij het thema "Aangepast").
 tip.col_accent=Kleur van kaders, onderwerplabels en effecten (alleen bij het thema "Aangepast").

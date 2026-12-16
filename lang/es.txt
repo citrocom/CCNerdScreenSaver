@@ -61,6 +61,7 @@ mon.primary=Solo el monitor principal
 mon.item=Monitor %d: %ld x %ld
 mon.item_primary=Monitor %d: %ld x %ld (principal)
 theme.custom=Personalizado
+theme.random=Aleatorio
 theme.party=Modo fiesta (secreto)
 theme.locked=??? (bloqueado)
 locked.text=Este tema de color está bloqueado.\n\nIntroduce el legendario código de trucos en esta ventana para desbloquearlo.\n¿Necesitas ayuda? Haz clic en "¿Necesitas una pista?" debajo de los temas.
@@ -105,7 +106,7 @@ about.text=CCNerdScreenSaver %s\n\nUn salvapantallas para quienes saben lo que s
 konami.ok=CÓDIGO KONAMI ACEPTADO\n\n+30 vidas.\nTema de color secreto "Modo fiesta" desbloqueado y seleccionado.\n\nPulsa Aceptar y que empiece la fiesta.
 konami.again=Ya tienes 30 vidas extra.\n\nEl "Modo fiesta (secreto)" te espera en la lista de temas de color.
 
-tip.theme=Esquema de colores del salvapantallas. Con "Personalizado" eliges tú mismo cuatro colores.
+tip.theme=Esquema de colores del salvapantallas. Con "Personalizado" eliges tú mismo cuatro colores. "Aleatorio" elige uno nuevo en cada inicio.
 tip.col_term=Color del término grande (solo con el tema "Personalizado").
 tip.col_text=Color de la forma larga y de la explicación (solo con el tema "Personalizado").
 tip.col_accent=Color de marcos, etiquetas de tema y efectos (solo con el tema "Personalizado").

@@ -46,7 +46,8 @@ Settings (shown in English - the dialog follows the Windows display language):
   Game consoles, Retro consoles, Retro computers, Commodore & Amiga
 - **Custom terms**: add your own terms and even your own topics (see below)
 - Color themes: Phosphor Green, Amber Terminal, Ice Blue, Blue Screen, Commodore 64, Cyberpunk Neon,
-  Paper White, RGB Gaming (cycles through the rainbow, of course) and Custom (four freely chosen colors)
+  Paper White, RGB Gaming (cycles through the rainbow, of course), Random (a different theme at every start)
+  and Custom (four freely chosen colors)
 - Background effects: Starfield, Hex dump (with hidden messages), Retro grid (synthwave sun),
   Network packets (with pings), None or Random
 - CRT scanlines, vignette and glitch effects (each can be switched off)
@@ -78,7 +79,7 @@ To uninstall, delete `%SystemRoot%\System32\CCNerdScreenSaver.scr`. Settings are
 
 | Setting | Description |
 |---|---|
-| Color theme | Predefined themes or **Custom** with your own term, text, accent and background colors |
+| Color theme | Predefined themes, **Random** (a different one at every start) or **Custom** with your own term, text, accent and background colors |
 | Font (mono) | Any monospaced font installed on the system (default: Consolas) |
 | Term size | Size of the big term (1-10) |
 | Background | None, Starfield, Hex dump, Retro grid, Network packets or Random |

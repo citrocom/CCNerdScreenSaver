@@ -973,7 +973,7 @@ void NerdView::SpawnConfetti(float x, float y, int count, float spread)
         p.vx = std::cos(a) * v;
         p.vy = std::sin(a) * v - spread * 0.4f;
         p.rot = static_cast<float>(RandRange(0, 360));
-        p.vr = static_cast<float>(RandRange(-360, 360));
+        p.vr = static_cast<float>(RandRange(-200, 200));
         p.size = static_cast<float>(RandRange(0.4, 1.0)) * std::max(2.0f, H_ * 0.006f);
         p.life = static_cast<float>(RandRange(2.0, 4.0));
         p.c = ColorHSV(static_cast<float>(Rand01()), 0.8f, 1.0f);
@@ -1013,18 +1013,20 @@ void NerdView::UpdateParticles(double t, double dt)
     }
 
     // Continuous confetti in party mode and on New Year's Eve
-    if (!preview_ && (s.theme == THEME_PARTY || ev.confetti) && Rand01() < 0.05) {
-        SpawnConfetti(static_cast<float>(RandRange(W_ * 0.1, W_ * 0.9)), static_cast<float>(RandRange(0, H_ * 0.4)),
-                      30, H_ * 0.35f);
+    // (about one small burst per second - calm enough to still read the terms)
+    if (!preview_ && (s.theme == THEME_PARTY || ev.confetti) && Rand01() < 0.017) {
+        SpawnConfetti(static_cast<float>(RandRange(W_ * 0.1, W_ * 0.9)), static_cast<float>(RandRange(0, H_ * 0.3)),
+                      16, H_ * 0.2f);
     }
     for (size_t i = 0; i < confetti_.size();) {
         Particle& p = confetti_[i];
-        p.vy += H_ * 0.35f * fdt;
-        p.vx *= 1.0f - 0.6f * fdt;
-        p.x += p.vx * fdt;
+        p.vy += H_ * 0.2f * fdt;
+        p.vy = std::min(p.vy, H_ * 0.1f);   // paper confetti flutters down slowly
+        p.vx *= 1.0f - 0.8f * fdt;
+        p.x += (p.vx + std::sin(p.rot * 0.0349f) * H_ * 0.015f) * fdt;   // gentle sway
         p.y += p.vy * fdt;
         p.rot += p.vr * fdt;
-        p.life -= fdt * 0.5f;
+        p.life -= fdt * 0.3f;
         if (p.life <= 0 || p.y > H_ + 20) { confetti_[i] = confetti_.back(); confetti_.pop_back(); continue; }
         ++i;
     }

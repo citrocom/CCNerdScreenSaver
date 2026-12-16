@@ -353,6 +353,7 @@ std::wstring ThemeName(int i)
 {
     if (i == THEME_CUSTOM) return Tr(L"theme.custom");
     if (i == THEME_PARTY) return Tr(g_s.konami ? L"theme.party" : L"theme.locked");
+    if (i == THEME_RANDOM) return Tr(L"theme.random");
     return g_themes[i].name;
 }
 
@@ -360,8 +361,11 @@ void FillThemes(HWND dlg)
 {
     HWND cb = GetDlgItem(dlg, IDC_THEME);
     ComboBox_ResetContent(cb);
-    for (int i = 0; i < THEME_COUNT; ++i) {
-        // Secret themes are listed as a locked "???" entry until the Konami code was entered.
+    // Display order: the fixed themes, "Random", "Custom", then the secret theme (locked "???" until the
+    // Konami code was entered). The item data holds the theme id stored in the registry.
+    const int order[THEME_COUNT] = { THEME_GREEN, THEME_AMBER, THEME_ICE, THEME_BLUESCREEN, THEME_C64, THEME_NEON,
+                                     THEME_PAPER, THEME_RGB, THEME_RANDOM, THEME_CUSTOM, THEME_PARTY };
+    for (int i : order) {
         int idx = ComboBox_AddString(cb, ThemeName(i).c_str());
         ComboBox_SetItemData(cb, idx, i);
         if (i == g_s.theme) ComboBox_SetCurSel(cb, idx);

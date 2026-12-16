@@ -63,6 +63,7 @@ mon.primary=Primary monitor only
 mon.item=Monitor %d: %ld x %ld
 mon.item_primary=Monitor %d: %ld x %ld (primary)
 theme.custom=Custom
+theme.random=Random
 theme.party=Party Mode (secret)
 theme.locked=??? (locked)
 locked.text=This color theme is locked.\n\nEnter the legendary cheat code in this window to unlock it.\nNeed help? Click "Need a hint?" below the topics.
@@ -107,7 +108,7 @@ about.text=CCNerdScreenSaver %s\n\nA screen saver for people who know what 418 m
 konami.ok=KONAMI CODE ACCEPTED\n\n+30 lives.\nSecret color theme "Party Mode" unlocked and selected.\n\nPress OK to party.
 konami.again=You already have 30 extra lives.\n\n"Party Mode (secret)" is waiting in the color theme list.
 
-tip.theme=Color scheme of the screen saver. "Custom" lets you pick four colors yourself.
+tip.theme=Color scheme of the screen saver. "Custom" lets you pick four colors yourself. "Random" picks a new one at every start.
 tip.col_term=Color of the big term (only with the theme "Custom").
 tip.col_text=Color of the long form and the explanation (only with the theme "Custom").
 tip.col_accent=Color of frames, topic labels and effects (only with the theme "Custom").
