@@ -20,6 +20,8 @@
 namespace {
 
 const UINT WM_APP_KONAMI = WM_APP + 42;
+const UINT WM_APP_KONAMI_PROGRESS = WM_APP + 43;
+const int kHintLevels = 5;   // hint.0 ... hint.4
 
 Settings g_s;
 TermDb g_db;
@@ -29,6 +31,10 @@ HWND g_tipMain = nullptr;
 HWND g_tipCustom = nullptr;
 HHOOK g_hook = nullptr;
 int g_konamiPos = 0;
+int g_konamiLeds = 0;            // lit progress LEDs (0..10)
+std::set<UINT> g_swallowed;      // keys whose key-down was swallowed (swallow repeat/up too)
+int g_hintLevel = 0;
+int g_lastTheme = THEME_GREEN;   // last selectable theme (to step back from the locked entry)
 bool g_filling = false;
 HFONT g_monoFont = nullptr;
 
@@ -54,8 +60,8 @@ const TextItem kMainTexts[] = {
     { IDC_GRP_MONITORS, L"grp.monitors" },     { IDC_SAMEONALL, L"chk.sameonall" },
     { IDC_GRP_TOPICS, L"grp.topics" },         { IDC_ALL, L"btn.all" },
     { IDC_NONE, L"btn.none" },                 { IDC_CUSTOM, L"btn.custom" },
-    { IDC_EGGS, L"chk.eggs" },                 { IDC_HINT, L"hint" },
-    { IDC_LBL_LANGUAGE, L"lbl.language" },     { IDC_ABOUT, L"btn.about" },
+    { IDC_EGGS, L"chk.eggs" },                 { IDC_LBL_LANGUAGE, L"lbl.language" },
+    { IDC_ABOUT, L"btn.about" },
     { IDC_DEFAULTS, L"btn.defaults" },         { IDC_TEST, L"btn.test" },
     { IDOK, L"btn.ok" },                       { IDCANCEL, L"btn.cancel" },
 };
@@ -74,7 +80,8 @@ const TextItem kMainTips[] = {
     { IDC_NONE, L"tip.none" },             { IDC_CUSTOM, L"tip.custom" },
     { IDC_EGGS, L"tip.eggs" },             { IDC_LANGUAGE, L"tip.language" },
     { IDC_ABOUT, L"tip.about" },           { IDC_DEFAULTS, L"tip.defaults" },
-    { IDC_TEST, L"tip.test" },
+    { IDC_TEST, L"tip.test" },             { IDC_HINT, L"tip.hint" },
+    { IDC_KONAMI_LEDS, L"tip.leds" },
 };
 
 const TextItem kCustomTexts[] = {
@@ -88,14 +95,34 @@ const TextItem kCustomTips[] = {
     { IDC_EXPORT, L"tip.export" },           { IDC_EXPORT_BUILTIN, L"tip.export_builtin" },
 };
 
+// Watches the keys typed in the settings dialog (thread-local hook) for the Konami code.
+// Once a sequence is running (after the first correct key), the keys that continue it are swallowed, so
+// the arrow keys do not move sliders, lists or the focus while the code is typed in.
 LRESULT CALLBACK KeyHook(int code, WPARAM wp, LPARAM lp)
 {
-    if (code == HC_ACTION && !(lp & 0x80000000) && !(lp & 0x40000000)) {
-        if (wp == kKonami[g_konamiPos]) ++g_konamiPos;
-        else g_konamiPos = (wp == kKonami[0]) ? 1 : 0;
-        if (g_konamiPos == _countof(kKonami)) {
-            g_konamiPos = 0;
-            if (g_dlg) PostMessageW(g_dlg, WM_APP_KONAMI, 0, 0);
+    if (code == HC_ACTION) {
+        UINT vk = static_cast<UINT>(wp);
+        bool up = (lp & 0x80000000) != 0, repeat = (lp & 0x40000000) != 0;
+        if (up || repeat) {
+            if (g_swallowed.count(vk)) {
+                if (up) g_swallowed.erase(vk);
+                return 1;
+            }
+        } else {
+            int before = g_konamiPos;
+            if (vk == kKonami[g_konamiPos]) ++g_konamiPos;
+            else g_konamiPos = (vk == kKonami[0]) ? 1 : 0;
+            bool done = g_konamiPos == static_cast<int>(_countof(kKonami));
+            if (g_dlg && (g_konamiPos != before || done))
+                PostMessageW(g_dlg, WM_APP_KONAMI_PROGRESS, static_cast<WPARAM>(g_konamiPos), 0);
+            if (done) {
+                g_konamiPos = 0;
+                if (g_dlg) PostMessageW(g_dlg, WM_APP_KONAMI, 0, 0);
+            }
+            if (before >= 1 && (done || g_konamiPos > before)) {
+                g_swallowed.insert(vk);
+                return 1;
+            }
         }
     }
     return CallNextHookEx(g_hook, code, wp, lp);
@@ -325,7 +352,7 @@ void FillGroups(HWND dlg)
 std::wstring ThemeName(int i)
 {
     if (i == THEME_CUSTOM) return Tr(L"theme.custom");
-    if (i == THEME_PARTY) return Tr(L"theme.party");
+    if (i == THEME_PARTY) return Tr(g_s.konami ? L"theme.party" : L"theme.locked");
     return g_themes[i].name;
 }
 
@@ -334,11 +361,71 @@ void FillThemes(HWND dlg)
     HWND cb = GetDlgItem(dlg, IDC_THEME);
     ComboBox_ResetContent(cb);
     for (int i = 0; i < THEME_COUNT; ++i) {
-        if (g_themes[i].secret && !g_s.konami) continue;
+        // Secret themes are listed as a locked "???" entry until the Konami code was entered.
         int idx = ComboBox_AddString(cb, ThemeName(i).c_str());
         ComboBox_SetItemData(cb, idx, i);
         if (i == g_s.theme) ComboBox_SetCurSel(cb, idx);
     }
+    g_lastTheme = g_s.theme;
+}
+
+void SelectThemeItem(HWND dlg, int theme)
+{
+    HWND cb = GetDlgItem(dlg, IDC_THEME);
+    for (int i = 0; i < ComboBox_GetCount(cb); ++i)
+        if (static_cast<int>(ComboBox_GetItemData(cb, i)) == theme) ComboBox_SetCurSel(cb, i);
+}
+
+void UpdateHint(HWND dlg)
+{
+    std::wstring key = g_s.konami ? L"hint.done" : Format(L"hint.%d", g_hintLevel);
+    SetDlgItemTextW(dlg, IDC_HINT, Tr(key).c_str());
+    InvalidateRect(GetDlgItem(dlg, IDC_KONAMI_LEDS), nullptr, TRUE);
+}
+
+// Progress LEDs of the secret code ("Blinkenlights"): one per correct key; all lit once unlocked.
+void DrawLeds(const DRAWITEMSTRUCT* di)
+{
+    HDC dc = di->hDC;
+    RECT r = di->rcItem;
+    FillRect(dc, &r, GetSysColorBrush(COLOR_BTNFACE));
+    SetBkMode(dc, TRANSPARENT);
+    SetTextColor(dc, GetSysColor(COLOR_BTNTEXT));
+    HFONT old = static_cast<HFONT>(SelectObject(dc, reinterpret_cast<HFONT>(SendMessageW(di->hwndItem, WM_GETFONT, 0, 0))));
+    std::wstring label = Tr(L"leds.label");
+    RECT tr = r;
+    DrawTextW(dc, label.c_str(), -1, &tr, DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_NOPREFIX | DT_CALCRECT);
+    tr.bottom = r.bottom;
+    tr.top = r.top;
+    DrawTextW(dc, label.c_str(), -1, &tr, DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_NOPREFIX);
+    SelectObject(dc, old);
+
+    int h = r.bottom - r.top;
+    int d = std::max(6, h - 4);
+    int gap = d / 2;
+    int x = tr.right + d;
+    int lit = g_s.konami ? static_cast<int>(_countof(kKonami)) : g_konamiLeds;
+    HPEN pen = CreatePen(PS_SOLID, 1, RGB(40, 40, 40));
+    HGDIOBJ oldPen = SelectObject(dc, pen);
+    for (int i = 0; i < static_cast<int>(_countof(kKonami)); ++i) {
+        bool on = i < lit;
+        COLORREF c = on ? (g_s.konami ? RGB(255, 200, 40) : RGB(51, 230, 90)) : RGB(70, 70, 70);
+        HBRUSH b = CreateSolidBrush(c);
+        HGDIOBJ oldBrush = SelectObject(dc, b);
+        int y = r.top + (h - d) / 2;
+        Ellipse(dc, x, y, x + d, y + d);
+        if (on) {   // little highlight, like a real LED
+            HBRUSH hl = CreateSolidBrush(RGB(230, 255, 230));
+            RECT hr = { x + d / 4, y + d / 5, x + d / 4 + std::max(1, d / 4), y + d / 5 + std::max(1, d / 4) };
+            FillRect(dc, &hr, hl);
+            DeleteObject(hl);
+        }
+        SelectObject(dc, oldBrush);
+        DeleteObject(b);
+        x += d + gap + (i % 2 == 1 ? gap : 0);   // pairs, like the code: up up, down down, ...
+    }
+    SelectObject(dc, oldPen);
+    DeleteObject(pen);
 }
 
 int SelectedTheme(HWND dlg)
@@ -496,6 +583,7 @@ void ApplyLanguage(HWND dlg)
     ApplyTexts(dlg, kMainTexts);
     FillLocalizedCombos(dlg);
     LoadControls(dlg);
+    UpdateHint(dlg);
     g_tipMain = CreateTips(dlg, g_tipMain, kMainTips);
 }
 
@@ -590,6 +678,7 @@ void OnKonami(HWND dlg)
     g_s.theme = THEME_PARTY;
     FillThemes(dlg);
     UpdateColorButtons(dlg);
+    UpdateHint(dlg);
     MessageBoxW(dlg, Tr(L"konami.ok").c_str(), APP_NAME, MB_ICONINFORMATION);
 }
 
@@ -630,14 +719,26 @@ INT_PTR CALLBACK ConfigProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     case WM_APP_KONAMI:
         OnKonami(dlg);
         return TRUE;
+    case WM_APP_KONAMI_PROGRESS:
+        g_konamiLeds = static_cast<int>(wp);
+        InvalidateRect(GetDlgItem(dlg, IDC_KONAMI_LEDS), nullptr, FALSE);
+        return TRUE;
     case WM_HSCROLL:
         UpdateTrackLabels(dlg);
         return TRUE;
-    case WM_DRAWITEM:
-        DrawColorButton(reinterpret_cast<const DRAWITEMSTRUCT*>(lp));
+    case WM_DRAWITEM: {
+        auto* di = reinterpret_cast<const DRAWITEMSTRUCT*>(lp);
+        if (di->CtlID == IDC_KONAMI_LEDS) DrawLeds(di);
+        else DrawColorButton(di);
         return TRUE;
+    }
     case WM_NOTIFY: {
         auto* hdr = reinterpret_cast<NMHDR*>(lp);
+        if (hdr->idFrom == IDC_HINT && (hdr->code == NM_CLICK || hdr->code == NM_RETURN)) {
+            if (g_hintLevel < kHintLevels - 1) ++g_hintLevel;
+            UpdateHint(dlg);
+            return TRUE;
+        }
         if (hdr->idFrom == IDC_GROUPS && hdr->code == LVN_ITEMCHANGED && !g_filling) {
             auto* nm = reinterpret_cast<NMLISTVIEW*>(lp);
             if (nm->uChanged & LVIF_STATE) UpdateTopicInfo(dlg);
@@ -647,7 +748,16 @@ INT_PTR CALLBACK ConfigProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     case WM_COMMAND:
         switch (LOWORD(wp)) {
         case IDC_THEME:
-            if (HIWORD(wp) == CBN_SELCHANGE) UpdateColorButtons(dlg);
+            if (HIWORD(wp) == CBN_SELCHANGE) {
+                int theme = SelectedTheme(dlg);
+                if (g_themes[theme].secret && !g_s.konami) {
+                    SelectThemeItem(dlg, g_lastTheme);   // step back, then tell the user what to do
+                    MessageBoxW(dlg, Tr(L"locked.text").c_str(), APP_NAME, MB_ICONINFORMATION);
+                } else {
+                    g_lastTheme = theme;
+                }
+                UpdateColorButtons(dlg);
+            }
             return TRUE;
         case IDC_LANGUAGE:
             if (HIWORD(wp) == CBN_SELCHANGE) {
@@ -714,7 +824,8 @@ INT_PTR CALLBACK ConfigProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
 
 int ShowConfigDialog(HWND parent)
 {
-    INITCOMMONCONTROLSEX icc{ sizeof(icc), ICC_WIN95_CLASSES | ICC_BAR_CLASSES | ICC_LISTVIEW_CLASSES };
+    INITCOMMONCONTROLSEX icc{ sizeof(icc), ICC_WIN95_CLASSES | ICC_BAR_CLASSES | ICC_LISTVIEW_CLASSES |
+                                                ICC_LINK_CLASS };
     InitCommonControlsEx(&icc);
     g_s.Load(false);
     g_langs = AvailableLanguages();

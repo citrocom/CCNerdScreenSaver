@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 - 2026-12-16
+
+- The secret color theme now appears as a locked entry "??? (locked)" in the theme list; selecting it
+  explains how to unlock it
+- New hint link in the settings: every click reveals a little more about the secret code
+- New "Secret code" progress lights that show each correct key while the code is typed
+- The keys of the secret code are caught while it is typed, so sliders, lists and the focus no longer change
+- New term "May the 4th"; the OSI model explanation now mentions layer 8 (957 terms)
+
 ## 1.1.0 - 2026-12-15
 
 - Settings dialog in 10 languages: English, German, French, Spanish, Italian, Portuguese, Dutch, Polish,

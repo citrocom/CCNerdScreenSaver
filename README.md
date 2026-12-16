@@ -9,7 +9,7 @@ on a terminal, and the whole thing glitches away before the next term appears.
 
 ![CCNerdScreenSaver](docs/screenshots/saver_retrogrid.png)
 
-**956 built-in terms in 21 topics** - see [TERMS.md](TERMS.md) for the full list.
+**957 built-in terms in 21 topics** - see [TERMS.md](TERMS.md) for the full list.
 
 The settings dialog speaks 10 languages (see [Languages](#languages)); the terms on the screen are always
 shown in English.
@@ -177,8 +177,15 @@ Special days (a "Today" card appears first and then every 15 terms):
 
 Settings dialog:
 
-- The **Konami code** (Up, Up, Down, Down, Left, Right, Left, Right, B, A) unlocks the secret color theme
-  **Party Mode** - rainbow colors and confetti.
+- The color theme list contains a locked entry **??? (locked)**. It is unlocked with the **Konami code**
+  (Up, Up, Down, Down, Left, Right, Left, Right, B, A), typed anywhere in the settings window.
+  The secret theme is **Party Mode** - rainbow colors and confetti.
+- The link **Need a hint?** below the topics reveals a little more with every click, up to the full code.
+- The **Secret code** lights show the progress while typing: one light per correct key, a wrong key turns
+  them all off. Once unlocked, they shine in gold.
+- While the code is typed, its keys are caught, so sliders, lists and the focus do not change
+  (only the very first key still reaches the control that has the focus).
+- The unlock is stored immediately (registry value `Konami`); delete the value to lock the theme again.
 - The speed slider goes to eleven.
 
 Hex dump background: watch the ASCII column closely.

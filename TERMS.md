@@ -1,6 +1,6 @@
 # CCNerdScreenSaver - Term list
 
-956 built-in terms in 21 topics. Generated from `data/terms.txt` by `tools/make_terms_md.py`.
+957 built-in terms in 21 topics. Generated from `data/terms.txt` by `tools/make_terms_md.py`.
 
 ## Topics
 
@@ -18,7 +18,7 @@
 - [Units & numbers](#units--numbers) (27) - id `units`
 - [Well-known ports](#well-known-ports) (34) - id `ports`
 - [Shell & commands](#shell--commands) (39) - id `shell`
-- [Nerd culture & slang](#nerd-culture--slang) (43) - id `culture`
+- [Nerd culture & slang](#nerd-culture--slang) (44) - id `culture`
 - [AI & machine learning](#ai--machine-learning) (22) - id `ai`
 - [Gaming](#gaming) (45) - id `gaming`
 - [Game consoles](#game-consoles) (32) - id `consoles`
@@ -162,7 +162,7 @@
 | **UPnP** | Universal Plug and Play | Lets devices open router ports by themselves. What could possibly go wrong? |
 | **IPsec** | IP Security | Encrypts and authenticates IP packets - classic site-to-site VPN technology. |
 | **WireGuard** |  | Lean, modern VPN protocol with a very small code base. |
-| **OSI model** | Open Systems Interconnection model | 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. |
+| **OSI model** | Open Systems Interconnection model | 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. Layer 8 is the user. |
 | **3-way handshake** |  | TCP connection setup: SYN, SYN-ACK, ACK. |
 | **SYN flood** |  | Attack that sends masses of TCP SYN packets to exhaust the server's connection table. |
 | **Ping** |  | Sends ICMP echo requests to check if a host is reachable. Named after sonar. |
@@ -822,6 +822,7 @@
 | **Bus factor** |  | How many team members can be hit by a bus before the project stalls. |
 | **Easter egg** |  | Hidden feature or message in software. This screen saver has some. |
 | **Konami code** |  | Up, up, down, down, left, right, left, right, B, A. Try it in the settings dialog. |
+| **May the 4th** | May the Force be with you | May 4 is Star Wars Day - a pun every nerd has heard at least once a year. |
 | **Blinkenlights** |  | Blinking status LEDs on computers. Looks important. |
 | **There's no place like 127.0.0.1** |  | Home sweet localhost. |
 | **10 types of people** |  | There are 10 types of people: those who understand binary and those who don't. |

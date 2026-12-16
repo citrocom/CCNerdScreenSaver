@@ -4,11 +4,11 @@
 #pragma once
 
 #define VER_MAJOR 1
-#define VER_MINOR 1
+#define VER_MINOR 2
 #define VER_PATCH 0
 #define VER_BUILD 0
-#define VER_STRING "1.1.0"
-#define VER_STRING_W L"1.1.0"
+#define VER_STRING "1.2.0"
+#define VER_STRING_W L"1.2.0"
 
 #define IDI_APP                 100
 #define IDR_TERMS               101
@@ -60,6 +60,7 @@
 #define IDC_GRP_TOPICS          251
 #define IDC_LBL_LANGUAGE        252
 #define IDC_LANGUAGE            253
+#define IDC_KONAMI_LEDS         254
 
 // Custom terms dialog
 #define IDD_CUSTOM              300
