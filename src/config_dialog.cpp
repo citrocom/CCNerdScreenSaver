@@ -60,7 +60,8 @@ const TextItem kMainTexts[] = {
     { IDC_GRP_MONITORS, L"grp.monitors" },     { IDC_SAMEONALL, L"chk.sameonall" },
     { IDC_GRP_TOPICS, L"grp.topics" },         { IDC_ALL, L"btn.all" },
     { IDC_NONE, L"btn.none" },                 { IDC_CUSTOM, L"btn.custom" },
-    { IDC_EGGS, L"chk.eggs" },                 { IDC_LBL_LANGUAGE, L"lbl.language" },
+    { IDC_EGGS, L"chk.eggs" },                 { IDC_EGGS_SELECT, L"btn.eggs_select" },
+    { IDC_LBL_LANGUAGE, L"lbl.language" },
     { IDC_ABOUT, L"btn.about" },
     { IDC_DEFAULTS, L"btn.defaults" },         { IDC_TEST, L"btn.test" },
     { IDOK, L"btn.ok" },                       { IDCANCEL, L"btn.cancel" },
@@ -81,7 +82,23 @@ const TextItem kMainTips[] = {
     { IDC_EGGS, L"tip.eggs" },             { IDC_LANGUAGE, L"tip.language" },
     { IDC_ABOUT, L"tip.about" },           { IDC_DEFAULTS, L"tip.defaults" },
     { IDC_TEST, L"tip.test" },             { IDC_HINT, L"tip.hint" },
-    { IDC_KONAMI_LEDS, L"tip.leds" },
+    { IDC_KONAMI_LEDS, L"tip.leds" },      { IDC_EGGS_SELECT, L"tip.eggs_select" },
+};
+
+// Easter egg selection dialog: checkbox -> bit
+struct EggItem { int id; uint32_t bit; const wchar_t* key; };
+const EggItem kEggItems[] = {
+    { IDC_EGG_BSOD, EGGBIT_BSOD, L"eggs.bsod" },   { IDC_EGG_GURU, EGGBIT_GURU, L"eggs.guru" },
+    { IDC_EGG_RAM, EGGBIT_RAM, L"eggs.ram" },      { IDC_EGG_LOGO, EGGBIT_LOGO, L"eggs.logo" },
+    { IDC_EGG_DUCK, EGGBIT_DUCK, L"eggs.duck" },   { IDC_EGG_TERMS, EGGBIT_TERMS, L"eggs.terms" },
+    { IDC_EGG_DAYS, EGGBIT_DAYS, L"eggs.days" },   { IDC_EGG_HEX, EGGBIT_HEX, L"eggs.hex" },
+};
+
+const TextItem kEggTexts[] = {
+    { IDC_EGGS_INTRO, L"eggs.intro" },         { IDC_EGGS_GRP_RANDOM, L"eggs.grp_random" },
+    { IDC_EGGS_GRP_MORE, L"eggs.grp_more" },   { IDC_EGGS_ALL, L"btn.all" },
+    { IDC_EGGS_NONE, L"btn.none" },            { IDOK, L"btn.ok" },
+    { IDCANCEL, L"btn.cancel" },
 };
 
 const TextItem kCustomTexts[] = {
@@ -267,6 +284,47 @@ INT_PTR CALLBACK CustomProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         case IDOK: {
             auto* text = reinterpret_cast<std::wstring*>(GetWindowLongPtrW(dlg, GWLP_USERDATA));
             *text = GetEditText(dlg, IDC_CUSTOM_EDIT);
+            EndDialog(dlg, IDOK);
+            return TRUE;
+        }
+        case IDCANCEL:
+            EndDialog(dlg, IDCANCEL);
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+// ------------------------------------------------------------------------------------------------------------
+// Easter egg selection dialog
+
+INT_PTR CALLBACK EggsProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
+{
+    switch (msg) {
+    case WM_INITDIALOG: {
+        SetWindowLongPtrW(dlg, GWLP_USERDATA, lp);
+        uint32_t mask = *reinterpret_cast<uint32_t*>(lp);
+        SetWindowTextW(dlg, Tr(L"eggs.title").c_str());
+        ApplyTexts(dlg, kEggTexts);
+        for (const auto& e : kEggItems) {
+            SetDlgItemTextW(dlg, e.id, Tr(e.key).c_str());
+            CheckDlgButton(dlg, e.id, (mask & e.bit) ? BST_CHECKED : BST_UNCHECKED);
+        }
+        return TRUE;
+    }
+    case WM_COMMAND:
+        switch (LOWORD(wp)) {
+        case IDC_EGGS_ALL:
+        case IDC_EGGS_NONE:
+            for (const auto& e : kEggItems)
+                CheckDlgButton(dlg, e.id, LOWORD(wp) == IDC_EGGS_ALL ? BST_CHECKED : BST_UNCHECKED);
+            return TRUE;
+        case IDOK: {
+            uint32_t mask = 0;
+            for (const auto& e : kEggItems)
+                if (IsDlgButtonChecked(dlg, e.id) == BST_CHECKED) mask |= e.bit;
+            *reinterpret_cast<uint32_t*>(GetWindowLongPtrW(dlg, GWLP_USERDATA)) = mask;
             EndDialog(dlg, IDOK);
             return TRUE;
         }
@@ -541,6 +599,7 @@ void LoadControls(HWND dlg)
     CheckDlgButton(dlg, IDC_STATUSBAR, g_s.statusBar ? BST_CHECKED : BST_UNCHECKED);
     CheckDlgButton(dlg, IDC_GLITCH, g_s.glitch ? BST_CHECKED : BST_UNCHECKED);
     CheckDlgButton(dlg, IDC_EGGS, g_s.easterEggs ? BST_CHECKED : BST_UNCHECKED);
+    EnableWindow(GetDlgItem(dlg, IDC_EGGS_SELECT), g_s.easterEggs);
     CheckDlgButton(dlg, IDC_SAMEONALL, g_s.sameOnAll ? BST_CHECKED : BST_UNCHECKED);
     FillGroups(dlg);
     UpdateColorButtons(dlg);
@@ -776,6 +835,16 @@ INT_PTR CALLBACK ConfigProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         case IDC_COL_BACK:
             PickColor(dlg, LOWORD(wp));
             return TRUE;
+        case IDC_EGGS:
+            EnableWindow(GetDlgItem(dlg, IDC_EGGS_SELECT), IsDlgButtonChecked(dlg, IDC_EGGS) == BST_CHECKED);
+            return TRUE;
+        case IDC_EGGS_SELECT: {
+            uint32_t mask = g_s.eggMask;
+            if (DialogBoxParamW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDD_EGGS), dlg, EggsProc,
+                                reinterpret_cast<LPARAM>(&mask)) == IDOK)
+                g_s.eggMask = mask;
+            return TRUE;
+        }
         case IDC_ALL:
         case IDC_NONE: {
             HWND lv = GetDlgItem(dlg, IDC_GROUPS);

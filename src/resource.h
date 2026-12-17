@@ -4,11 +4,11 @@
 #pragma once
 
 #define VER_MAJOR 1
-#define VER_MINOR 2
+#define VER_MINOR 3
 #define VER_PATCH 0
 #define VER_BUILD 0
-#define VER_STRING "1.2.0"
-#define VER_STRING_W L"1.2.0"
+#define VER_STRING "1.3.0"
+#define VER_STRING_W L"1.3.0"
 
 #define IDI_APP                 100
 #define IDR_TERMS               101
@@ -61,6 +61,23 @@
 #define IDC_LBL_LANGUAGE        252
 #define IDC_LANGUAGE            253
 #define IDC_KONAMI_LEDS         254
+#define IDC_EGGS_SELECT         255
+
+// Easter egg selection dialog
+#define IDD_EGGS                400
+#define IDC_EGG_BSOD            401
+#define IDC_EGG_GURU            402
+#define IDC_EGG_LOGO            403
+#define IDC_EGG_DUCK            404
+#define IDC_EGG_RAM             405
+#define IDC_EGG_TERMS           406
+#define IDC_EGG_DAYS            407
+#define IDC_EGG_HEX             408
+#define IDC_EGGS_INTRO          409
+#define IDC_EGGS_GRP_RANDOM     410
+#define IDC_EGGS_GRP_MORE       411
+#define IDC_EGGS_ALL            412
+#define IDC_EGGS_NONE           413
 
 // Custom terms dialog
 #define IDD_CUSTOM              300

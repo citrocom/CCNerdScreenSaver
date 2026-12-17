@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 - 2026-12-17
+
+- Easter eggs can be chosen individually: new button "Choose..." next to the easter egg setting
+  (blue screen parody, Guru Meditation, downloading more RAM, bouncing CC logo, rubber duck,
+  term effects, special days, hidden words in the hex dump)
+- The bouncing CC logo and the rubber duck appear less often; the blue screen parody,
+  Guru Meditation and "downloading more RAM" more often
+
 ## 1.2.0 - 2026-12-16
 
 - The secret color theme now appears as a locked entry "??? (locked)" in the theme list; selecting it

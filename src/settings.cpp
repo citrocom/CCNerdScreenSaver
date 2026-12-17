@@ -120,6 +120,7 @@ void Settings::Load(bool test)
         statusBar = ReadDword(key, L"StatusBar", statusBar) != 0;
         glitch = ReadDword(key, L"Glitch", glitch) != 0;
         easterEggs = ReadDword(key, L"EasterEggs", easterEggs) != 0;
+        eggMask = ReadDword(key, L"EasterEggMask", eggMask) & EGGBIT_ALL;
         sameOnAll = ReadDword(key, L"SameOnAllMonitors", sameOnAll) != 0;
         disabledGroups = ReadString(key, L"DisabledTopics", disabledGroups);
         RegCloseKey(key);
@@ -163,6 +164,7 @@ void Settings::Save(bool test) const
         WriteDword(key, L"StatusBar", statusBar);
         WriteDword(key, L"Glitch", glitch);
         WriteDword(key, L"EasterEggs", easterEggs);
+        WriteDword(key, L"EasterEggMask", eggMask);
         WriteDword(key, L"SameOnAllMonitors", sameOnAll);
         WriteString(key, L"DisabledTopics", disabledGroups);
         if (!test) WriteString(key, L"Language", language);

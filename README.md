@@ -92,7 +92,7 @@ To uninstall, delete `%SystemRoot%\System32\CCNerdScreenSaver.scr`. Settings are
 | Same term on all monitors | All monitors show the same term at the same time |
 | Topics | Switch topic groups on and off (**All** / **None**) |
 | Custom terms... | Editor for your own terms, with import/export and export of the built-in list |
-| Easter eggs | Highly recommended |
+| Easter eggs | Highly recommended. **Choose...** switches individual easter eggs on and off |
 | Language | Language of the settings dialog - automatic (Windows display language) or chosen manually |
 
 **Test** starts the screen saver with the current (not yet saved) settings.
@@ -145,7 +145,8 @@ Coffee machine | The most critical system in the building. No SLA, but everybody
 <details>
 <summary>Spoilers - click to reveal</summary>
 
-Random events (every few minutes, when easter eggs are enabled):
+Random events (the first one after 1-3 minutes, then every 2-5 minutes; each one can be switched on and off
+with **Choose...** next to the easter egg setting - the bouncing logo and the rubber duck are the rarest):
 
 - **Blue screen parody** - "Your PC ran into a problem that it couldn't handle: too many acronyms."
   Stop code `TOO_MANY_ACRONYMS`, with a fake (non-decodable) QR code. Just kidding, your PC is fine.

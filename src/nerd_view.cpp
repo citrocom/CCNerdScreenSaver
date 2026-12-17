@@ -357,7 +357,7 @@ void NerdView::StartCard(int slot, double t)
     if (c.prompt.compare(0, 6, L"READY.") == 0) c.prompt += L"\",8,1";   // C64 style
 
     c.fx = FX_NONE;
-    if (s.easterEggs) {
+    if (s.EggOn(EGGBIT_TERMS)) {
         const std::wstring& k = c.term.term;
         if (k == L"418") c.fx = FX_TEAPOT;
         else if (k == L"<blink>") c.fx = FX_BLINK;
@@ -703,7 +703,7 @@ std::wstring NerdView::HexLine(HexCol& col)
 {
     unsigned char bytes[16];
     for (auto& b : bytes) b = static_cast<unsigned char>(RandInt(0, 255));
-    if (Rand01() < 0.15) {
+    if (g_ctx->settings.EggOn(EGGBIT_HEX) && Rand01() < 0.15) {
         const wchar_t* w = kHexWords[RandInt(0, _countof(kHexWords) - 1)];
         size_t len = wcslen(w);
         size_t at = static_cast<size_t>(RandInt(0, static_cast<int>(16 - std::min<size_t>(len, 16))));
@@ -1054,10 +1054,25 @@ void NerdView::UpdateEggs(double t)
     }
 
     if (!s.easterEggs || egg_.type != EGG_NONE || t < nextEggAt_) return;
-    int roll = RandInt(0, 10);
-    int type = roll < 3 ? EGG_LOGO : roll < 6 ? EGG_DUCK : roll < 8 ? EGG_GURU : roll < 10 ? EGG_RAM : EGG_BSOD;
-    StartEgg(type, t);
     nextEggAt_ = t + RandRange(120.0, 300.0);
+
+    // Weighted pick among the enabled random events (logo and duck are the rarest).
+    struct Choice { int type; uint32_t bit; int weight; };
+    const Choice choices[] = { { EGG_BSOD, EGGBIT_BSOD, 3 }, { EGG_GURU, EGGBIT_GURU, 3 }, { EGG_RAM, EGGBIT_RAM, 3 },
+                               { EGG_LOGO, EGGBIT_LOGO, 1 }, { EGG_DUCK, EGGBIT_DUCK, 1 } };
+    int total = 0;
+    for (const auto& c : choices)
+        if (s.eggMask & c.bit) total += c.weight;
+    if (total == 0) return;
+    int roll = RandInt(0, total - 1);
+    for (const auto& c : choices) {
+        if (!(s.eggMask & c.bit)) continue;
+        if (roll < c.weight) {
+            StartEgg(c.type, t);
+            break;
+        }
+        roll -= c.weight;
+    }
 }
 
 void NerdView::StartEgg(int type, double t)

@@ -206,7 +206,7 @@ int RunSaver(const SaverOptions& options)
     ctx.db.LoadBuiltIn();
     ctx.db.LoadCustom(ctx.settings.customTerms);
     ctx.picker.Init(ctx.db, ctx.settings);
-    ctx.dateEvent = ctx.settings.easterEggs || !options.egg.empty() ? GetDateEvent(options.egg) : DateEvent();
+    ctx.dateEvent = ctx.settings.EggOn(EGGBIT_DAYS) || !options.egg.empty() ? GetDateEvent(options.egg) : DateEvent();
 
     wchar_t buf[256];
     DWORD n = _countof(buf);
